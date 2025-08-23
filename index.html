@@ -2,1440 +2,345 @@
 
 <html lang="en">
 <head>
-<meta charset="utf-8"/>
-<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>Raghav Bansal - SDE-2 Java API Developer</title>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&amp;family=Orbitron:wght@400;700;900&amp;family=Poppins:wght@300;400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
-<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet"/>
-<style>
-        
-/* Reset and Base Styles */
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
-
-html {
-    scroll-behavior: smooth;
-}
-
-body {
-    font-family: 'Orbitron', 'Courier New', monospace;
-    background-color: #0a0a0a;
-    color: #ffffff;
-    line-height: 1.6;
-    overflow-x: hidden;
-}
-
-.container {
-    max-width: 1400px;
-    margin: 0 auto;
-    padding: 0 20px;
-}
-
-/* Background Animation */
-.bg-animation {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    z-index: -1;
-    pointer-events: none;
-}
-
-/* Navigation */
-.navbar {
-    position: fixed;
-    top: 0;
-    left: 0;
-    right: 0;
-    background: rgba(255, 255, 255, 0.95);
-    backdrop-filter: blur(20px);
-    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-    padding: 1rem 2rem;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    z-index: 1000;
-    transition: all 0.3s ease;
-}
-
-.nav-brand {
-    display: flex;
-    align-items: center;
-    gap: 1rem;
-}
-
-.brand-icon {
-    width: 40px;
-    height: 40px;
-    background: linear-gradient(135deg, #00ffff, #ff00ff);
-    border-radius: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: white;
-    font-weight: bold;
-    font-size: 1.2rem;
-}
-
-.brand-text {
-    font-size: 1.5rem;
-    font-weight: 700;
-    color: #00ffff;
-}
-
-.nav-links {
-    display: flex;
-    gap: 2rem;
-}
-
-.nav-link {
-    text-decoration: none;
-    color: #ffffff;
-    font-weight: 500;
-    padding: 0.5rem 1rem;
-    border-radius: 25px;
-    transition: all 0.3s ease;
-    position: relative;
-}
-
-.nav-link:hover,
-.nav-link.active {
-    color: #00ffff;
-    background: rgba(00ffff, 0.1);
-}
-
-.nav-toggle {
-    display: none;
-    flex-direction: column;
-    cursor: pointer;
-}
-
-.nav-toggle span {
-    width: 25px;
-    height: 3px;
-    background: #00ffff;
-    margin: 3px 0;
-    transition: 0.3s;
-}
-
-/* Hero Section */
-.hero {
-    min-height: 100vh;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 120px 0 80px;
-    position: relative;
-}
-
-.hero-content {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 4rem;
-    align-items: center;
-    width: 100%;
-}
-
-.hero-text {
-    animation: slideInLeft 1s ease-out;
-}
-
-.hero-title {
-    margin-bottom: 2rem;
-}
-
-.title-line {
-    display: block;
-    font-size: 1.5rem;
-    color: #ff00ff;
-    margin-bottom: 0.5rem;
-}
-
-.title-name {
-    display: block;
-    font-size: 4rem;
-    font-weight: 900;
-    background: linear-gradient(135deg, #00ffff, #ff00ff);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
-    margin-bottom: 0.5rem;
-}
-
-.title-role {
-    display: block;
-    font-size: 2rem;
-    color: #ffff00;
-    font-weight: 600;
-}
-
-.hero-description {
-    font-size: 1.2rem;
-    color: #ff00ff;
-    margin-bottom: 3rem;
-    max-width: 500px;
-}
-
-.hero-buttons {
-    display: flex;
-    gap: 1.5rem;
-}
-
-.btn {
-    padding: 1rem 2rem;
-    border-radius: 50px;
-    text-decoration: none;
-    font-weight: 600;
-    transition: all 0.3s ease;
-    display: inline-flex;
-    align-items: center;
-    gap: 0.5rem;
-    border: none;
-    cursor: pointer;
-    font-size: 1rem;
-}
-
-.btn-primary {
-    background: linear-gradient(135deg, #00ffff, #ff00ff);
-    color: white;
-    box-shadow: 0 10px 30px rgba(00ffff, 0.3);
-}
-
-.btn-primary:hover {
-    transform: translateY(-3px);
-    box-shadow: 0 15px 40px rgba(00ffff, 0.4);
-}
-
-.btn-secondary {
-    background: transparent;
-    color: #00ffff;
-    border: 2px solid #00ffff;
-}
-
-.btn-secondary:hover {
-    background: #00ffff;
-    color: white;
-    transform: translateY(-3px);
-}
-
-.hero-image {
-    display: flex;
-    justify-content: center;
-    animation: slideInRight 1s ease-out;
-}
-
-.profile-card {
-    background: rgba(255, 255, 255, 0.1);
-    backdrop-filter: blur(20px);
-    border-radius: 30px;
-    padding: 3rem;
-    text-align: center;
-    border: 1px solid rgba(255, 255, 255, 0.2);
-    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.1);
-}
-
-.profile-avatar {
-    position: relative;
-    margin-bottom: 2rem;
-}
-
-.avatar-inner {
-    width: 150px;
-    height: 150px;
-    background: linear-gradient(135deg, #00ffff, #ff00ff);
-    border-radius: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 3rem;
-    font-weight: bold;
-    color: white;
-    margin: 0 auto;
-    position: relative;
-    z-index: 2;
-}
-
-.avatar-ring {
-    position: absolute;
-    top: -10px;
-    left: -10px;
-    right: -10px;
-    bottom: -10px;
-    border: 3px solid #ffff00;
-    border-radius: 50%;
-    animation: rotate 10s linear infinite;
-}
-
-.scroll-indicator {
-    position: absolute;
-    bottom: 2rem;
-    left: 50%;
-    transform: translateX(-50%);
-    animation: bounce 2s infinite;
-}
-
-/* Sections */
-.section {
-    padding: 100px 0;
-    position: relative;
-}
-
-.section-header {
-    text-align: center;
-    margin-bottom: 5rem;
-}
-
-.section-title {
-    font-size: 3rem;
-    font-weight: 800;
-    color: #00ffff;
-    margin-bottom: 1rem;
-    position: relative;
-}
-
-.section-title::after {
-    content: '';
-    position: absolute;
-    bottom: -10px;
-    left: 50%;
-    transform: translateX(-50%);
-    width: 80px;
-    height: 4px;
-    background: linear-gradient(135deg, #00ffff, #ffff00);
-    border-radius: 2px;
-}
-
-.section-subtitle {
-    font-size: 1.2rem;
-    color: #ff00ff;
-}
-
-/* About Section */
-.about-content {
-    max-width: 800px;
-    margin: 0 auto;
-    text-align: center;
-}
-
-.about-text h3 {
-    font-size: 2rem;
-    color: #00ffff;
-    margin-bottom: 2rem;
-}
-
-.about-text p {
-    font-size: 1.1rem;
-    color: #ff00ff;
-    margin-bottom: 3rem;
-    line-height: 1.8;
-}
-
-.about-stats {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 2rem;
-    margin-top: 3rem;
-}
-
-.stat-item {
-    text-align: center;
-    padding: 2rem;
-    background: rgba(255, 255, 255, 0.05);
-    border-radius: 20px;
-    backdrop-filter: blur(10px);
-    border: 1px solid rgba(255, 255, 255, 0.1);
-}
-
-.stat-number {
-    font-size: 3rem;
-    font-weight: 900;
-    color: #00ffff;
-    margin-bottom: 0.5rem;
-}
-
-.stat-label {
-    font-size: 1.1rem;
-    color: #ff00ff;
-    font-weight: 600;
-}
-
-/* Timeline */
-.timeline {
-    position: relative;
-    max-width: 800px;
-    margin: 0 auto;
-}
-
-.timeline::before {
-    content: '';
-    position: absolute;
-    left: 50%;
-    top: 0;
-    bottom: 0;
-    width: 4px;
-    background: linear-gradient(to bottom, #00ffff, #ffff00);
-    transform: translateX(-50%);
-}
-
-.timeline-item {
-    position: relative;
-    margin-bottom: 4rem;
-    width: 50%;
-    padding: 0 2rem;
-}
-
-.timeline-item:nth-child(odd) {
-    left: 0;
-    text-align: right;
-}
-
-.timeline-item:nth-child(even) {
-    left: 50%;
-    text-align: left;
-}
-
-.timeline-marker {
-    position: absolute;
-    top: 0;
-    width: 20px;
-    height: 20px;
-    background: #00ffff;
-    border-radius: 50%;
-    border: 4px solid #0a0a0a;
-    box-shadow: 0 0 0 4px #00ffff;
-}
-
-.timeline-item:nth-child(odd) .timeline-marker {
-    right: -10px;
-}
-
-.timeline-item:nth-child(even) .timeline-marker {
-    left: -10px;
-}
-
-.timeline-content {
-    background: rgba(255, 255, 255, 0.05);
-    backdrop-filter: blur(20px);
-    border-radius: 20px;
-    padding: 2rem;
-    border: 1px solid rgba(255, 255, 255, 0.1);
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
-    transition: all 0.3s ease;
-}
-
-.timeline-content:hover {
-    transform: translateY(-5px);
-    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.15);
-}
-
-.timeline-date {
-    color: #ffff00;
-    font-weight: 600;
-    margin-bottom: 1rem;
-}
-
-.timeline-title {
-    font-size: 1.5rem;
-    color: #00ffff;
-    margin-bottom: 0.5rem;
-}
-
-.timeline-company {
-    color: #ff00ff;
-    margin-bottom: 1rem;
-}
-
-.timeline-description {
-    color: #ffffff;
-    margin-bottom: 1.5rem;
-    line-height: 1.6;
-}
-
-.timeline-skills {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.5rem;
-}
-
-.skill-chip {
-    background: #00ffff;
-    color: white;
-    padding: 0.3rem 0.8rem;
-    border-radius: 15px;
-    font-size: 0.8rem;
-    font-weight: 500;
-}
-
-/* Projects Grid */
-.projects-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
-    gap: 2rem;
-}
-
-.project-card {
-    background: rgba(255, 255, 255, 0.05);
-    backdrop-filter: blur(20px);
-    border-radius: 25px;
-    overflow: hidden;
-    border: 1px solid rgba(255, 255, 255, 0.1);
-    transition: all 0.3s ease;
-    cursor: pointer;
-}
-
-.project-card:hover {
-    transform: translateY(-10px);
-    box-shadow: 0 25px 60px rgba(0, 0, 0, 0.2);
-}
-
-.project-image {
-    height: 200px;
-    background: linear-gradient(135deg, #00ffff, #ff00ff);
-    position: relative;
-    overflow: hidden;
-}
-
-.project-overlay {
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    background: rgba(0, 0, 0, 0.7);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    opacity: 0;
-    transition: all 0.3s ease;
-}
-
-.project-card:hover .project-overlay {
-    opacity: 1;
-}
-
-.project-links {
-    display: flex;
-    gap: 1rem;
-}
-
-.project-link {
-    width: 50px;
-    height: 50px;
-    background: rgba(255, 255, 255, 0.2);
-    border-radius: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: white;
-    text-decoration: none;
-    transition: all 0.3s ease;
-}
-
-.project-link:hover {
-    background: #00ffff;
-    transform: scale(1.1);
-}
-
-.project-content {
-    padding: 2rem;
-}
-
-.project-title {
-    font-size: 1.5rem;
-    color: #00ffff;
-    margin-bottom: 1rem;
-    font-weight: 700;
-}
-
-.project-description {
-    color: #ff00ff;
-    margin-bottom: 1.5rem;
-    line-height: 1.6;
-}
-
-.project-tech {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.5rem;
-}
-
-.tech-tag {
-    background: rgba(ffff00, 0.2);
-    color: #ffff00;
-    padding: 0.3rem 0.8rem;
-    border-radius: 15px;
-    font-size: 0.8rem;
-    font-weight: 500;
-}
-
-/* Skills */
-.skills-container {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-    gap: 2rem;
-}
-
-.skill-category {
-    background: rgba(255, 255, 255, 0.05);
-    backdrop-filter: blur(20px);
-    border-radius: 25px;
-    padding: 2rem;
-    border: 1px solid rgba(255, 255, 255, 0.1);
-}
-
-.skill-category-title {
-    font-size: 1.5rem;
-    color: #00ffff;
-    margin-bottom: 2rem;
-    font-weight: 700;
-}
-
-.skill-items {
-    display: flex;
-    flex-direction: column;
-    gap: 1rem;
-}
-
-.skill-item {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-}
-
-.skill-name {
-    font-weight: 600;
-    color: #ffffff;
-}
-
-.skill-bar {
-    width: 100px;
-    height: 8px;
-    background: rgba(255, 255, 255, 0.1);
-    border-radius: 4px;
-    overflow: hidden;
-}
-
-.skill-progress {
-    height: 100%;
-    background: linear-gradient(135deg, #00ffff, #ffff00);
-    width: 85%;
-    border-radius: 4px;
-    animation: fillBar 2s ease-out;
-}
-
-/* Education */
-.education-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-    gap: 2rem;
-}
-
-.education-card {
-    background: rgba(255, 255, 255, 0.05);
-    backdrop-filter: blur(20px);
-    border-radius: 25px;
-    padding: 2rem;
-    border: 1px solid rgba(255, 255, 255, 0.1);
-    display: flex;
-    align-items: center;
-    gap: 1.5rem;
-    transition: all 0.3s ease;
-}
-
-.education-card:hover {
-    transform: translateY(-5px);
-    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.1);
-}
-
-.education-icon {
-    width: 60px;
-    height: 60px;
-    background: linear-gradient(135deg, #00ffff, #ffff00);
-    border-radius: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: white;
-    font-size: 1.5rem;
-}
-
-.education-degree {
-    font-size: 1.3rem;
-    color: #00ffff;
-    margin-bottom: 0.5rem;
-    font-weight: 700;
-}
-
-.education-school {
-    color: #ff00ff;
-    margin-bottom: 0.5rem;
-}
-
-.education-grade {
-    color: #ffff00;
-    font-weight: 600;
-    margin-bottom: 0.5rem;
-}
-
-.education-year {
-    color: #ffffff;
-    font-size: 0.9rem;
-}
-
-/* Contact */
-.contact-content {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 4rem;
-    max-width: 1000px;
-    margin: 0 auto;
-}
-
-.contact-info {
-    display: flex;
-    flex-direction: column;
-    gap: 2rem;
-}
-
-.contact-item {
-    display: flex;
-    align-items: center;
-    gap: 1.5rem;
-    padding: 1.5rem;
-    background: rgba(255, 255, 255, 0.05);
-    backdrop-filter: blur(20px);
-    border-radius: 20px;
-    border: 1px solid rgba(255, 255, 255, 0.1);
-    transition: all 0.3s ease;
-}
-
-.contact-item:hover {
-    transform: translateX(10px);
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
-}
-
-.contact-icon {
-    width: 50px;
-    height: 50px;
-    background: linear-gradient(135deg, #00ffff, #ffff00);
-    border-radius: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: white;
-    font-size: 1.2rem;
-}
-
-.contact-details h4 {
-    color: #00ffff;
-    margin-bottom: 0.5rem;
-    font-weight: 600;
-}
-
-.contact-details p {
-    color: #ff00ff;
-}
-
-.contact-form {
-    background: rgba(255, 255, 255, 0.05);
-    backdrop-filter: blur(20px);
-    border-radius: 25px;
-    padding: 2rem;
-    border: 1px solid rgba(255, 255, 255, 0.1);
-}
-
-.form {
-    display: flex;
-    flex-direction: column;
-    gap: 1.5rem;
-}
-
-.form-group {
-    position: relative;
-}
-
-.form-input,
-.form-textarea {
-    width: 100%;
-    padding: 1rem 1.5rem;
-    background: rgba(255, 255, 255, 0.1);
-    border: 2px solid transparent;
-    border-radius: 15px;
-    color: #ffffff;
-    font-size: 1rem;
-    transition: all 0.3s ease;
-}
-
-.form-input:focus,
-.form-textarea:focus {
-    outline: none;
-    border-color: #00ffff;
-    background: rgba(255, 255, 255, 0.15);
-}
-
-.form-textarea {
-    min-height: 120px;
-    resize: vertical;
-}
-
-/* Animations */
-@keyframes slideInLeft {
-    from {
-        opacity: 0;
-        transform: translateX(-50px);
-    }
-    to {
-        opacity: 1;
-        transform: translateX(0);
-    }
-}
-
-@keyframes slideInRight {
-    from {
-        opacity: 0;
-        transform: translateX(50px);
-    }
-    to {
-        opacity: 1;
-        transform: translateX(0);
-    }
-}
-
-@keyframes rotate {
-    from { transform: rotate(0deg); }
-    to { transform: rotate(360deg); }
-}
-
-@keyframes bounce {
-    0%, 20%, 50%, 80%, 100% {
-        transform: translateY(0);
-    }
-    40% {
-        transform: translateY(-10px);
-    }
-    60% {
-        transform: translateY(-5px);
-    }
-}
-
-@keyframes fillBar {
-    from { width: 0; }
-    to { width: 85%; }
-}
-
-/* Responsive Design */
-@media (max-width: 768px) {
-    .hero-content {
-        grid-template-columns: 1fr;
-        text-align: center;
-    }
-    
-    .title-name {
-        font-size: 2.5rem;
-    }
-    
-    .timeline::before {
-        left: 20px;
-    }
-    
-    .timeline-item {
-        width: 100%;
-        left: 0 !important;
-        text-align: left !important;
-        padding-left: 60px;
-    }
-    
-    .timeline-marker {
-        left: 10px !important;
-    }
-    
-    .contact-content {
-        grid-template-columns: 1fr;
-        gap: 2rem;
-    }
-    
-    .nav-links {
-        display: none;
-    }
-    
-    .nav-toggle {
-        display: flex;
-    }
-}
-
-/* Futuristic Specific Styles */
-.navbar {
-    background: rgba(10, 10, 10, 0.95);
-    border-bottom: 1px solid #00ffff;
-}
-
-.stars {
-    position: absolute;
-    width: 100%;
-    height: 100%;
-    background: transparent;
-}
-
-.stars::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background-image: 
-        radial-gradient(2px 2px at 20px 30px, #00ffff, transparent),
-        radial-gradient(2px 2px at 40px 70px, #ff00ff, transparent),
-        radial-gradient(1px 1px at 90px 40px, #ffff00, transparent);
-    background-repeat: repeat;
-    background-size: 200px 100px;
-    animation: stars 20s linear infinite;
-}
-
-.particles {
-    position: absolute;
-    width: 100%;
-    height: 100%;
-}
-
-.particles::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background: linear-gradient(90deg, transparent, #00ffff22, transparent);
-    animation: scan 3s linear infinite;
-}
-
-.grid-overlay {
-    position: absolute;
-    width: 100%;
-    height: 100%;
-    background-image: 
-        linear-gradient(#00ffff22 1px, transparent 1px),
-        linear-gradient(90deg, #00ffff22 1px, transparent 1px);
-    background-size: 50px 50px;
-    animation: gridMove 20s linear infinite;
-}
-
-@keyframes stars {
-    from { transform: translateY(0); }
-    to { transform: translateY(-100px); }
-}
-
-@keyframes scan {
-    0% { transform: translateX(-100%); }
-    100% { transform: translateX(100%); }
-}
-
-@keyframes gridMove {
-    from { transform: translate(0, 0); }
-    to { transform: translate(50px, 50px); }
-}
-
-.section {
-    background: rgba(26, 26, 46, 0.3);
-    border: 1px solid #00ffff33;
-}
-
-.project-card,
-.education-card,
-.contact-item,
-.timeline-content {
-    box-shadow: 0 0 20px #00ffff33;
-}
-
-.project-card:hover,
-.education-card:hover,
-.contact-item:hover,
-.timeline-content:hover {
-    box-shadow: 0 0 40px #00ffff66;
-}
-
-    </style>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>Raghav Bansal - SDE-2 Java API Developer</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&amp;family=Orbitron:wght@400;700;900&amp;family=Poppins:wght@300;400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet"/>
+    <link href="styles.css" rel="stylesheet"/>
 </head>
-<body class="futuristic">
+<body class="professional">
 <div class="bg-animation">
-<div class="stars"></div>
-<div class="particles"></div>
-<div class="grid-overlay"></div>
+    <div class="gradient-orbs">
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+        <div class="orb orb-3"></div>
+    </div>
 </div>
 <div class="container">
-<!-- Navigation -->
-<nav class="navbar" id="navbar">
-<div class="nav-brand">
-<div class="brand-icon">R</div>
-<span class="brand-text">Raghav Bansal</span>
-</div>
-<div class="nav-links">
-<a class="nav-link active" href="#hero">Home</a>
-<a class="nav-link" href="#about">About</a>
-<a class="nav-link" href="#experience">Experience</a>
-<a class="nav-link" href="#projects">Projects</a>
-<a class="nav-link" href="#skills">Skills</a>
-<a class="nav-link" href="#contact">Contact</a>
-</div>
-<div class="nav-toggle">
-<span></span>
-<span></span>
-<span></span>
-</div>
-</nav>
-<!-- Hero Section -->
-<section class="hero" id="hero">
-<div class="hero-content">
-<div class="hero-text">
-<h1 class="hero-title" data-component="hero-title" data-edit-id="f8a8a89d-604e-410d-8c3e-38089ec06cac">
-<span class="title-line">Hello, I'm</span>
-<span class="title-name">Raghav Bansal</span>
-<span class="title-role">SDE-2 Java API Developer</span>
-</h1>
-<p class="hero-description" data-component="hero-description" data-edit-id="3f304057-b7ac-46f0-be87-b71ffc6fa33c">
-                        Highly skilled Java API Developer with a focus on building scalable and efficient back-end systems and APIs, passionate about applying software development principles to create clean, maintainable, and high-performance code. I drive innovation and deliver robust solutions through continuous improvement of technical skills and collaboration with cross-functional teams.
-                    </p>
-<div class="hero-buttons" data-component="hero-buttons" data-edit-id="ff46512d-7c95-4208-9dcb-80759e891856">
-<a class="btn btn-primary" href="#projects">View My Work</a>
-<a class="btn btn-secondary" href="#contact">Get In Touch</a>
-</div>
-</div>
-<div class="hero-image">
-<div class="profile-card" data-component="profile-card" data-edit-id="cdcebe84-6e98-4d8c-a5b0-4e75a4f653cb">
-<div class="profile-avatar">
-<div class="avatar-inner">RA</div>
-<div class="avatar-ring"></div>
-</div>
-<div class="profile-info">
-<h3>Raghav Bansal</h3>
-<p>SDE-2 Java API Developer</p>
-</div>
-</div>
-</div>
-</div>
-<div class="scroll-indicator">
-<div class="scroll-arrow"></div>
-</div>
-</section>
-<!-- About Section -->
-<section class="section about-section" id="about">
-<div class="section-header" data-component="about-header" data-edit-id="2c3b16cc-f4c8-4484-ace6-05245fb706bb">
-<h2 class="section-title">About Me</h2>
-<p class="section-subtitle">Discover my journey and passion</p>
-</div>
-<div class="about-content">
-<div class="about-text" data-component="about-text" data-edit-id="d5cb538e-67a2-42bf-baad-dd28e5ad89fe">
-<h3>SDE-2 Java API Developer &amp; Problem Solver</h3>
-<p>As a results-driven Java API Developer, I bring a strong passion for building scalable and efficient back-end systems and APIs. With a solid educational background in Computer Science and Engineering from Jaypee Institute Of Information Technology, I have developed a strong foundation in software development principles and best practices. My experience at LocoNav has equipped me with the skills to solve complex problems, collaborate with cross-functional teams, and continuously improve technical skills to drive innovation and deliver robust solutions. I am excited to leverage my skills and experience to make a meaningful impact in the tech industry.</p>
-<div class="about-stats">
-<div class="stat-item">
-<div class="stat-number">0</div>
-<div class="stat-label">Projects</div>
-</div>
-<div class="stat-item">
-<div class="stat-number">1</div>
-<div class="stat-label">Experience</div>
-</div>
-<div class="stat-item">
-<div class="stat-number">19</div>
-<div class="stat-label">Skills</div>
-</div>
-</div>
-</div>
-</div>
-</section>
-<!-- Experience Section -->
-<section class="section experience-section" id="experience">
-<div class="section-header" data-component="experience-header" data-edit-id="4a8bd44e-2609-4e7b-9a3a-cdfb0e264900">
-<h2 class="section-title">Experience</h2>
-<p class="section-subtitle">My professional journey</p>
-</div>
-<div class="timeline">
-<div class="timeline-item" data-component="experience-item" data-edit-id="349c3d3b-d59d-4215-8865-6df6421ca635">
-<div class="timeline-marker"></div>
-<div class="timeline-content">
-<div class="timeline-date">June 2023 - Present</div>
-<h3 class="timeline-title">Software Engineer</h3>
-<h4 class="timeline-company">LocoNav</h4>
-<p class="timeline-description">Led development of innovative solutions and collaborated with cross-functional teams to deliver exceptional results.</p>
-<div class="timeline-skills">
-<span class="skill-chip">Java</span> <span class="skill-chip">Spring Boot</span> <span class="skill-chip">Ruby On Rails</span> <span class="skill-chip">PostgreSQL</span> <span class="skill-chip">MongoDB</span> <span class="skill-chip">Redis</span> <span class="skill-chip">Kafka</span> <span class="skill-chip">K8's</span> <span class="skill-chip">Docker</span> <span class="skill-chip">Helm</span> <span class="skill-chip">ELK stack</span> <span class="skill-chip">Git</span> <span class="skill-chip">Linux</span> <span class="skill-chip">DataDog</span> <span class="skill-chip">BugSnag</span> <span class="skill-chip">Swagger</span> <span class="skill-chip">Protocol Buffers</span> <span class="skill-chip">gRPC</span> <span class="skill-chip">Vaadin</span>
-</div>
-</div>
-</div>
-</div>
-</section>
-<!-- Projects Section -->
-<section class="section projects-section" id="projects">
-<div class="section-header" data-component="projects-header" data-edit-id="f39c3a71-5a56-4dfe-9f39-ba6512345087">
-<h2 class="section-title">Featured Projects</h2>
-<p class="section-subtitle">Some of my recent work</p>
-</div>
-<div class="projects-grid">
-<div class="project-card" data-component="project-card" data-edit-id="5a10ce98-7f6a-4875-9ef0-5db77d109fb3"><h3>No projects available</h3></div>
-</div>
-</section>
-<!-- Skills Section -->
-<section class="section skills-section" id="skills">
-<div class="section-header" data-component="skills-header" data-edit-id="c33a8bef-5e54-44f4-bbf8-ca283a19525c">
-<h2 class="section-title">Skills &amp; Technologies</h2>
-<p class="section-subtitle">Tools I work with</p>
-</div>
-<div class="skills-container">
-<div class="skill-category" data-component="skill-category" data-edit-id="d55eb3f6-84e6-46a4-b282-7e07f6309358">
-<h3 class="skill-category-title">Backend</h3>
-<div class="skill-items">
-<div class="skill-item" data-component="skill-item" data-edit-id="a9e88478-8d6c-4220-be9a-47cf09419958"><span class="skill-name">Java</span><div class="skill-bar"><div class="skill-progress"></div></div></div> <div class="skill-item" data-component="skill-item" data-edit-id="aa105ee4-ac10-4785-ba0f-cacff05f94aa"><span class="skill-name">Ruby On Rails</span><div class="skill-bar"><div class="skill-progress"></div></div></div> <div class="skill-item" data-component="skill-item" data-edit-id="a4f6944b-8b0b-47d5-bdaa-58f5a4ff388e"><span class="skill-name">MongoDB</span><div class="skill-bar"><div class="skill-progress"></div></div></div>
-</div>
-</div>
-<div class="skill-category" data-component="skill-category" data-edit-id="3a30048b-4b1a-43d8-b69e-cdd6fc07cb88">
-<h3 class="skill-category-title">Tools</h3>
-<div class="skill-items">
-<div class="skill-item" data-component="skill-item" data-edit-id="8e37b277-5ecd-4b6a-b2ff-24b71554ccd6"><span class="skill-name">Docker</span><div class="skill-bar"><div class="skill-progress"></div></div></div> <div class="skill-item" data-component="skill-item" data-edit-id="b7540919-b330-445e-af71-cc4e069d39a3"><span class="skill-name">Git</span><div class="skill-bar"><div class="skill-progress"></div></div></div>
-</div>
-</div>
-<div class="skill-category" data-component="skill-category" data-edit-id="76e13e17-4733-421c-a7ed-91023f90e328">
-<h3 class="skill-category-title">Other</h3>
-<div class="skill-items">
-<div class="skill-item" data-component="skill-item" data-edit-id="f552695f-b9e1-4d6c-8cb4-098e40a2778f"><span class="skill-name">Spring Boot</span><div class="skill-bar"><div class="skill-progress"></div></div></div> <div class="skill-item" data-component="skill-item" data-edit-id="92887783-5dcc-4948-a5ef-8480834be6cc"><span class="skill-name">PostgreSQL</span><div class="skill-bar"><div class="skill-progress"></div></div></div> <div class="skill-item" data-component="skill-item" data-edit-id="60d03e62-e9c7-4cac-a80b-365bf65c823d"><span class="skill-name">Redis</span><div class="skill-bar"><div class="skill-progress"></div></div></div> <div class="skill-item" data-component="skill-item" data-edit-id="817f8cc3-b639-4c70-9556-ebb044dd08f2"><span class="skill-name">Kafka</span><div class="skill-bar"><div class="skill-progress"></div></div></div> <div class="skill-item" data-component="skill-item" data-edit-id="93bbcd01-ee5e-4eb5-a347-5e68b7afaad2"><span class="skill-name">K8's</span><div class="skill-bar"><div class="skill-progress"></div></div></div> <div class="skill-item" data-component="skill-item" data-edit-id="41766d13-4016-474c-815f-c9bf4bb81d00"><span class="skill-name">Helm</span><div class="skill-bar"><div class="skill-progress"></div></div></div> <div class="skill-item" data-component="skill-item" data-edit-id="4ecbf7a5-ae7d-47bd-b632-e080bbd59de3"><span class="skill-name">ELK stack</span><div class="skill-bar"><div class="skill-progress"></div></div></div> <div class="skill-item" data-component="skill-item" data-edit-id="cff51b3f-52cf-41ca-8eac-d8f2b154626e"><span class="skill-name">Linux</span><div class="skill-bar"><div class="skill-progress"></div></div></div> <div class="skill-item" data-component="skill-item" data-edit-id="047be0c1-a142-4f90-8097-65bf3a3a2a70"><span class="skill-name">DataDog</span><div class="skill-bar"><div class="skill-progress"></div></div></div> <div class="skill-item" data-component="skill-item" data-edit-id="f16c4ebe-8364-4d85-bb18-144b99e816cb"><span class="skill-name">BugSnag</span><div class="skill-bar"><div class="skill-progress"></div></div></div> <div class="skill-item" data-component="skill-item" data-edit-id="61585cd6-87fd-4eae-90ff-e05cd7404525"><span class="skill-name">Swagger</span><div class="skill-bar"><div class="skill-progress"></div></div></div> <div class="skill-item" data-component="skill-item" data-edit-id="eb43c201-f1a1-4dc1-b88e-630eae6bb72b"><span class="skill-name">Protocol Buffers</span><div class="skill-bar"><div class="skill-progress"></div></div></div> <div class="skill-item" data-component="skill-item" data-edit-id="4ee458a7-33a7-462b-ad64-cb067bc1c793"><span class="skill-name">gRPC</span><div class="skill-bar"><div class="skill-progress"></div></div></div> <div class="skill-item" data-component="skill-item" data-edit-id="77a3bb28-b819-42bc-a551-e54446f30733"><span class="skill-name">Vaadin</span><div class="skill-bar"><div class="skill-progress"></div></div></div>
-</div>
-</div>
-</div>
-</section>
-<!-- Education Section -->
-<section class="section education-section" id="education">
-<div class="section-header" data-component="education-header" data-edit-id="5b68f152-d405-432e-8c4d-e057c9388475">
-<h2 class="section-title">Education</h2>
-<p class="section-subtitle">Academic background</p>
-</div>
-<div class="education-grid">
-<div class="education-card" data-component="education-card" data-edit-id="ebce2d30-f253-4d23-bb09-e38ba988c0eb">
-<div class="education-icon">
-<i class="fas fa-graduation-cap"></i>
-</div>
-<div class="education-content">
-<h3 class="education-degree">Computer Science &amp; Engineering Undergraduate</h3>
-<h4 class="education-school">Jaypee Institute Of Information Technology</h4>
-<p class="education-grade">Grade: </p>
-<div class="education-year">July 2019 - June 2023</div>
-</div>
-</div>
-<div class="education-card" data-component="education-card" data-edit-id="c3ec513a-b3d7-4f8e-a2d4-2e6c22081719">
-<div class="education-icon">
-<i class="fas fa-graduation-cap"></i>
-</div>
-<div class="education-content">
-<h3 class="education-degree">Science with Maths and IP</h3>
-<h4 class="education-school">Bharatiya Vidya Bhavan's Vidyashram</h4>
-<p class="education-grade">Grade: </p>
-<div class="education-year">2016 - 2018</div>
-</div>
-</div>
-</div>
-</section>
-<!-- Contact Section -->
-<section class="section contact-section" id="contact">
-<div class="section-header" data-component="contact-header" data-edit-id="ae4268ff-d842-4b13-9aaa-a049a8de3f4e">
-<h2 class="section-title">Get In Touch</h2>
-<p class="section-subtitle">Let's work together</p>
-</div>
-<div class="contact-content">
-<div class="contact-info">
-<div class="contact-item" data-component="contact-item" data-edit-id="961187c7-1872-4326-91a6-679dba10052c">
-<div class="contact-icon">
-<i class="fas fa-envelope"></i>
-</div>
-<div class="contact-details">
-<h4>email</h4>
-<p>raghavbansal054@gmail.com</p>
-</div>
-</div>
-<div class="contact-item" data-component="contact-item" data-edit-id="67ccc1cc-33e9-4c37-86af-a2874d2be06c">
-<div class="contact-icon">
-<i class="fas fa-phone"></i>
-</div>
-<div class="contact-details">
-<h4>phone</h4>
-<p>7217840090</p>
-</div>
-</div>
-</div>
-<div class="contact-form" data-component="contact-form" data-edit-id="d05a0ee9-3124-44eb-8839-578badacb863">
-<form class="form">
-<div class="form-group">
-<input class="form-input" placeholder="Your Name" type="text"/>
-</div>
-<div class="form-group">
-<input class="form-input" placeholder="Your Email" type="email"/>
-</div>
-<div class="form-group">
-<textarea class="form-textarea" placeholder="Your Message"></textarea>
-</div>
-<button class="btn btn-primary" type="submit">Send Message</button>
-</form>
-</div>
-</div>
-</section>
-</div>
-<script>
-        
-// BULLETPROOF COMPONENT SELECTION SYSTEM - FINAL FIX
-console.log('Loading BULLETPROOF editing system with persistent component references...');
-
-// Enhanced global state with persistent component tracking
-window.EditingSystem = {
-    selectedComponent: null,
-    selectedComponentData: null, // Store component data separately
-    editPanel: null,
-    isEditPanelOpen: false,
-    editingInitialized: false,
-    componentRegistry: new Map(),
-    // Add backup reference system
-    lastSelectedComponent: null,
-    componentSelectionTime: null
-};
-
-// Initialize everything when DOM is ready
-document.addEventListener('DOMContentLoaded', function() {
-    console.log(' DOM loaded - initializing BULLETPROOF systems...');
-    
-    initializeNavigation();
-    initializeAnimations();
-    initializeEditingSystem();
-    
-    console.log('All systems initialized successfully');
-});
-
-function initializeNavigation() {
-    console.log(' Initializing navigation...');
-    const navLinks = document.querySelectorAll('.nav-link');
-    const sections = document.querySelectorAll('.section, .hero');
-    
-    // Smooth scrolling
-    navLinks.forEach(link => {
-        link.addEventListener('click', function(e) {
-            e.preventDefault();
-            const targetId = this.getAttribute('href');
-            const targetSection = document.querySelector(targetId);
-            if (targetSection) {
-                targetSection.scrollIntoView({
-                    behavior: 'smooth',
-                    block: 'start'
-                });
-            }
-        });
-    });
-    
-    // Active navigation highlighting
-    window.addEventListener('scroll', function() {
-        let current = '';
-        sections.forEach(section => {
-            const sectionTop = section.offsetTop;
-            if (scrollY >= (sectionTop - 200)) {
-                current = section.getAttribute('id');
-            }
-        });
-        
-        navLinks.forEach(link => {
-            link.classList.remove('active');
-            if (link.getAttribute('href') === '#' + current) {
-                link.classList.add('active');
-            }
-        });
-    });
-    
-    console.log('Navigation initialized');
-}
-
-function initializeAnimations() {
-    console.log('Initializing animations...');
-    
-    // Intersection Observer for animations
-    const observerOptions = {
-        threshold: 0.1,
-        rootMargin: '0px 0px -50px 0px'
-    };
-    
-    const observer = new IntersectionObserver(function(entries) {
-        entries.forEach(entry => {
-            if (entry.isIntersecting) {
-                entry.target.style.opacity = '1';
-                entry.target.style.transform = 'translateY(0)';
-            }
-        });
-    }, observerOptions);
-    
-    // Observe elements for animation
-    document.querySelectorAll('.section, .project-card, .education-card, .timeline-item').forEach(el => {
-        el.style.opacity = '0';
-        el.style.transform = 'translateY(30px)';
-        el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
-        observer.observe(el);
-    });
-    
-    // Skill bars animation
-    const skillBars = document.querySelectorAll('.skill-progress');
-    const skillObserver = new IntersectionObserver(function(entries) {
-        entries.forEach(entry => {
-            if (entry.isIntersecting) {
-                entry.target.style.width = '85%';
-            }
-        });
-    }, { threshold: 0.5 });
-    
-    skillBars.forEach(bar => {
-        bar.style.width = '0%';
-        bar.style.transition = 'width 2s ease';
-        skillObserver.observe(bar);
-    });
-    
-    console.log('Animations initialized');
-}
-
-
-
-function setupEnhancedGlobalEventHandlers() {
-    console.log('Setting up enhanced global event handlers...');
-    
-    // Global click handler with enhanced protection
-    document.addEventListener('click', function(e) {
-        // Don't close if clicking inside the edit panel
-        if (window.EditingSystem.editPanel && window.EditingSystem.editPanel.contains(e.target)) {
-            console.log('Click inside edit panel - maintaining selection');
-            return;
-        }
-        
-        // Don't close if clicking on an editable component
-        if (e.target.closest('[data-component]')) {
-            console.log('Click on editable component - maintaining selection');
-            return;
-        }
-        
-        // Only close if we're clicking outside everything and panel is open
-        if (window.EditingSystem.isEditPanelOpen) {
-            console.log('Closing edit panel due to outside click');
-            closeEditPanelSafely();
-        }
-    });
-    
-    // Escape key handler
-    document.addEventListener('keydown', function(e) {
-        if (e.key === 'Escape' && window.EditingSystem.isEditPanelOpen) {
-            console.log('Closing edit panel due to Escape key');
-            closeEditPanelSafely();
-        }
-    });
-    
-    console.log('Enhanced global event handlers setup complete');
-}
-
-
-function setupSingleComponentWithPersistence(component) {
-    console.log(`Setting up single component with persistence: ${component.dataset.component}`);
-    
-    // Generate unique ID
-    const componentId = `edit_${Date.now()}_${Math.random().toString(36).substr(2, 9)}`;
-    component.setAttribute('data-edit-id', componentId);
-    
-    // Store comprehensive data in registry
-    const componentData = {
-        element: component,
-        type: component.dataset.component,
-        originalHTML: component.outerHTML,
-        id: componentId,
-        timestamp: Date.now()
-    };
-    
-    window.EditingSystem.componentRegistry.set(componentId, componentData);
-    
-    // Setup visual indicators
-    component.style.cursor = 'pointer';
-    component.title = `Click to edit: ${component.dataset.component}`;
-    
-    // Add event listeners with persistence
-    component.addEventListener('click', function(e) {
-        e.stopPropagation();
-        e.preventDefault();
-        console.log(`Component clicked: ${this.dataset.component} (ID: ${componentId})`);
-        selectComponentForEditingWithPersistence(this, componentId, componentData);
-    });
-    
-    component.addEventListener('mouseenter', function() {
-        if (window.EditingSystem.selectedComponent !== this) {
-            this.classList.add('hover-editable');
-        }
-    });
-    
-    component.addEventListener('mouseleave', function() {
-        this.classList.remove('hover-editable');
-    });
-    
-    console.log(`Single component setup with persistence complete: ${component.dataset.component}`);
-}
-
-function formatComponentName(componentName) {
-    return componentName
-        .split('-')
-        .map(word => word.charAt(0).toUpperCase() + word.slice(1))
-        .join(' ');
-}
-
-function showStatus(message, type) {
-    const statusDiv = document.querySelector('.edit-panel-status');
-    if (statusDiv) {
-        statusDiv.innerHTML = `<div class="status-message status-${type}">${message}</div>`;
-    }
-    console.log(`Status: ${message} (${type})`);
-}
-
-function showNotification(message, type) {
-    console.log(`Notification: ${message} (${type})`);
-    
-    // Remove existing notifications
-    document.querySelectorAll('.notification').forEach(n => n.remove());
-    
-    const notification = document.createElement('div');
-    notification.className = `notification notification-${type}`;
-    notification.innerHTML = `
-        <div class="notification-content">
-            <span class="notification-message">${message}</span>
-            <button class="notification-close" type="button">&times;</button>
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar" aria-label="Main Navigation">
+        <div class="nav-brand">
+            <div class="brand-icon" aria-label="Logo">R</div>
+            <span class="brand-text">Raghav Bansal</span>
         </div>
-    `;
-    
-    document.body.appendChild(notification);
-    
-    // Add close listener
-    notification.querySelector('.notification-close').addEventListener('click', function() {
-        notification.remove();
-    });
-    
-    // Auto remove after 5 seconds
-    setTimeout(() => {
-        if (notification.parentNode) {
-            notification.remove();
-        }
-    }, 5000);
-}
-
-// Form submission handler
-document.addEventListener('submit', function(e) {
-    if (e.target.classList.contains('form')) {
-        e.preventDefault();
-        showNotification('Thank you for your message! I will get back to you soon.', 'success');
-        e.target.reset();
-    }
-});
-
-console.log(' BULLETPROOF EDITING SYSTEM WITH PERSISTENCE LOADED SUCCESSFULLY!');
-console.log('Debug commands: debugEditingSystemFull(), testComponentSelectionPersistence()');
-console.log('Backend: GROQ AI for component modifications');
-console.log('Persistence: Multiple reference system with recovery mechanisms');
-
-    </script>
+        <div class="nav-links" role="navigation">
+            <a class="nav-link active" href="#hero">Home</a>
+            <a class="nav-link" href="#about">About</a>
+            <a class="nav-link" href="#experience">Experience</a>
+            <a class="nav-link" href="#projects">Projects</a>
+            <a class="nav-link" href="#skills">Skills</a>
+            <a class="nav-link" href="#contact">Contact</a>
+        </div>
+        <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+    </nav>
+    <!-- Hero Section -->
+    <section class="hero" id="hero" aria-labelledby="hero-title">
+        <div class="hero-content">
+            <div class="hero-text">
+                <h1 class="hero-title" id="hero-title" data-component="hero-title" data-edit-id="a91f8afc-ce08-4bed-8826-bd816503bcbf">
+                    <span class="title-line">Hello, I'm</span>
+                    <span class="title-name">Raghav Bansal</span>
+                    <span class="title-role">SDE-2 Java API Developer</span>
+                </h1>
+                <p class="hero-description" data-component="hero-description" data-edit-id="f9418e25-35b9-42f3-961a-2d4facc85094">
+                    Highly skilled Java API Developer with a focus on building scalable and efficient back-end systems and APIs, passionate about applying software development principles to create clean, maintainable, and high-performance code. I drive innovation and deliver robust solutions through continuous improvement of technical skills and collaboration with cross-functional teams.
+                </p>
+                <div class="hero-buttons" data-component="hero-buttons" data-edit-id="fb83e680-abca-4484-b7d1-a9f0db38acb6">
+                    <a class="btn btn-primary" href="#projects">View My Work</a>
+                    <a class="btn btn-secondary" href="#contact">Get In Touch</a>
+                </div>
+            </div>
+            <div class="hero-image">
+                <div class="profile-card" data-component="profile-card" data-edit-id="b90ed67b-81db-4d23-a487-306c3dabf4a7">
+                    <div class="profile-avatar">
+                        <div class="avatar-inner" aria-label="Profile avatar">RA</div>
+                        <div class="avatar-ring"></div>
+                    </div>
+                    <div class="profile-info">
+                        <h3>Raghav Bansal</h3>
+                        <p>SDE-2 Java API Developer</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="scroll-indicator" aria-hidden="true">
+            <div class="scroll-arrow"></div>
+        </div>
+    </section>
+    <!-- About Section -->
+    <section class="section about-section" id="about">
+        <div class="section-header" data-component="about-header" data-edit-id="4a260989-b233-4820-8a79-7b435929e900">
+            <h2 class="section-title">About Me</h2>
+            <p class="section-subtitle">Discover my journey and passion</p>
+        </div>
+        <div class="about-content">
+            <div class="about-text" data-component="about-text" data-edit-id="e1ae4c7e-a2d4-4620-9f57-0820ab220b92">
+                <h3>SDE-2 Java API Developer &amp; Problem Solver</h3>
+                <p>As a results-driven Java API Developer, I leverage my skills in software development to create seamless and efficient back-end systems. With a strong foundation in computer science and a passion for problem-solving, I excel in debugging, troubleshooting, and collaborating with teams to deliver high-quality solutions. My expertise in Java, Spring Boot, and Ruby on Rails enables me to develop and implement RESTful API services, ensuring seamless application performance. I am committed to continuously improving my technical skills and driving innovation in the field of software development.</p>
+                <div class="about-stats">
+                    <div class="stat-item">
+                        <div class="stat-number">4</div>
+                        <div class="stat-label">Projects</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">1</div>
+                        <div class="stat-label">Experience</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">13</div>
+                        <div class="stat-label">Skills</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- Experience Section -->
+    <section class="section experience-section" id="experience">
+        <div class="section-header" data-component="experience-header" data-edit-id="54d10753-bffb-49a4-90b1-34f074a43373">
+            <h2 class="section-title">Experience</h2>
+            <p class="section-subtitle">My professional journey</p>
+        </div>
+        <div class="timeline">
+            <div class="timeline-item" data-component="experience-item" data-edit-id="4f2b6f99-fcaa-499a-a79b-ba60cfb3190e">
+                <div class="timeline-marker"></div>
+                <div class="timeline-content">
+                    <div class="timeline-date">June 2023 - Present</div>
+                    <h3 class="timeline-title">Software Engineer</h3>
+                    <h4 class="timeline-company">LocoNav</h4>
+                    <p class="timeline-description">Led development of innovative solutions and collaborated with cross-functional teams to deliver exceptional results.</p>
+                    <ul class="timeline-details">
+                        <li>Highly skilled in debugging and troubleshooting complex issues to ensure seamless application performance.</li>
+                        <li>I actively integrate and leverage open-source tools to enhance development efficiency and innovation.</li>
+                        <li>Developed and implemented RESTful API services from the ground up, now utilized by clients worldwide.</li>
+                        <li>Resolved all Bugsnag errors across multiple microservices, successfully reducing the error count to zero.</li>
+                        <li>Used inner dev loop and port-forwarding for quick and stable testing.</li>
+                        <li>Generated Maven dependency libraries and Ruby Gems using OpenAPI Generator.</li>
+                        <li>Acted as a go-to resource for colleagues, providing guidance and support for microservices-related challenges and solutions.</li>
+                        <li>Collaborated with cross-functional teams to ensure the seamless integration and scaling of microservices.</li>
+                    </ul>
+                    <div class="timeline-skills">
+                        <span class="skill-chip">Java</span> <span class="skill-chip">Spring Boot</span> <span class="skill-chip">Ruby on Rails</span> <span class="skill-chip">Debugging</span> <span class="skill-chip">Collaboration</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- Projects Section -->
+    <section class="section projects-section" id="projects">
+        <div class="section-header" data-component="projects-header" data-edit-id="cf49f80f-cfa0-4377-a3d8-9ee636cbd190">
+            <h2 class="section-title">Featured Projects</h2>
+            <p class="section-subtitle">Some of my recent work</p>
+        </div>
+        <div class="timeline projects-timeline">
+            <!-- Document Verification Using Blockchain -->
+            <div class="timeline-item" data-component="project-card">
+                <div class="timeline-marker"></div>
+                <div class="timeline-content">
+                    <div class="timeline-date">January 2023 - June 2023 | Noida, NCR</div>
+                    <h3 class="timeline-title">Document Verification Using Blockchain</h3>
+                    <div class="timeline-description">
+                        Certificate verification using blockchain is a project that utilizes blockchain technology to create a decentralized system for verifying and authenticating certificates. The project works by creating a digital record of each certificate on a blockchain, which is a distributed ledger that cannot be altered. This ensures that the certificates cannot be tampered with or faked.
+                    </div>
+                    <div class="project-tech-list">
+                        <span class="tech-tag-alt">IPFS</span>
+                        <span class="tech-tag-alt">Ganache</span>
+                        <span class="tech-tag-alt">Truffle</span>
+                        <span class="tech-tag-alt">Web3js</span>
+                        <span class="tech-tag-alt">JavaScript</span>
+                        <span class="tech-tag-alt">HTML</span>
+                    </div>
+                </div>
+            </div>
+            <!-- Cryptographic Information Transfer Network -->
+            <div class="timeline-item" data-component="project-card">
+                <div class="timeline-marker"></div>
+                <div class="timeline-content">
+                    <div class="timeline-date">July 2022 - December 2022 | Noida, NCR</div>
+                    <h3 class="timeline-title">Cryptographic Information Transfer Network</h3>
+                    <div class="timeline-description">
+                        Our project aims to use Identity-Based Cryptography's type RSA algorithm to encrypt our data with the help of self-signed certificates and keystore, doing encryption and decryption which is one of the best cryptographic algorithms in use today to ensure secure communication over networks. In the project, keytool uses PKCD#12 files which are both encrypted and signed.
+                    </div>
+                    <div class="project-tech-list">
+                        <span class="tech-tag-alt">Java</span>
+                        <span class="tech-tag-alt">RSA</span>
+                        <span class="tech-tag-alt">PKC12</span>
+                        <span class="tech-tag-alt">KeyStore</span>
+                    </div>
+                </div>
+            </div>
+            <!-- SSI Based SDRK Identification System -->
+            <div class="timeline-item" data-component="project-card">
+                <div class="timeline-marker"></div>
+                <div class="timeline-content">
+                    <div class="timeline-date">May 2022 - July 2022 | Noida, NCR</div>
+                    <h3 class="timeline-title">SSI Based SDRK Identification System</h3>
+                    <div class="timeline-description">
+                        The vast majority of these globally unique identifiers are not under our control. They are issued by external authorities that decide who or what they refer to and when they can be revoked. So I identified an Identification System using HyperLedger Indy, Self-Sovereign Identity, and zero Knowledge Proof to get back control.
+                    </div>
+                    <div class="project-tech-list">
+                        <span class="tech-tag-alt">Hyperledger Indy</span>
+                        <span class="tech-tag-alt">Docker</span>
+                        <span class="tech-tag-alt">Java</span>
+                    </div>
+                </div>
+            </div>
+            <!-- 2P2R Blockchain Based Voting System -->
+            <div class="timeline-item" data-component="project-card">
+                <div class="timeline-marker"></div>
+                <div class="timeline-content">
+                    <div class="timeline-date">July 2021 - June 2022 | Noida, NCR</div>
+                    <h3 class="timeline-title">2P2R Blockchain Based Voting System</h3>
+                    <div class="timeline-description">
+                        The current voting system works with blind trust. With trust comes manipulation. In this project, we have tried to make an online voting system, without any third party, that has proof of trust. The entire trust goes to the Blockchain and Smart Contract.
+                    </div>
+                    <div class="project-tech-list">
+                        <span class="tech-tag-alt">Ethereum (Ganache)</span>
+                        <span class="tech-tag-alt">MetaMask</span>
+                        <span class="tech-tag-alt">Solidity (Truffle)</span>
+                        <span class="tech-tag-alt">Web3js</span>
+                        <span class="tech-tag-alt">HTML</span>
+                        <span class="tech-tag-alt">CSS</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- Skills Section -->
+    <section class="section skills-section" id="skills">
+        <div class="section-header" data-component="skills-header" data-edit-id="d638f189-21ec-48bc-bef9-60d10ea9bc49">
+            <h2 class="section-title">Skills &amp; Technologies</h2>
+            <p class="section-subtitle">Tools I work with</p>
+        </div>
+        <div class="skills-container" role="list">
+            <!-- Frameworks -->
+            <section class="skill-category" aria-labelledby="frameworks-skills">
+                <h3 class="skill-category-title" id="frameworks-skills">Frameworks</h3>
+                <div class="skill-chips">
+                    <span class="skill-chip">Spring Boot</span>
+                    <span class="skill-chip">Ruby on Rails</span>
+                </div>
+            </section>
+            <!-- DevOps -->
+            <section class="skill-category" aria-labelledby="devops-skills">
+                <h3 class="skill-category-title" id="devops-skills">DevOps</h3>
+                <div class="skill-chips">
+                    <span class="skill-chip">Docker</span>
+                    <span class="skill-chip">Kubernetes</span>
+                    <span class="skill-chip">Jenkins</span>
+                    <span class="skill-chip">GitHub Actions</span>
+                    <span class="skill-chip">Helm</span>
+                </div>
+            </section>
+            <!-- Monitoring -->
+            <section class="skill-category" aria-labelledby="monitoring-skills">
+                <h3 class="skill-category-title" id="monitoring-skills">Monitoring</h3>
+                <div class="skill-chips">
+                    <span class="skill-chip">ELK Stack</span>
+                    <span class="skill-chip">Grafana</span>
+                </div>
+            </section>
+            <!-- Databases -->
+            <section class="skill-category" aria-labelledby="databases-skills">
+                <h3 class="skill-category-title" id="databases-skills">Databases</h3>
+                <div class="skill-chips">
+                    <span class="skill-chip">PostgreSQL</span>
+                    <span class="skill-chip">MySQL</span>
+                </div>
+            </section>
+            <!-- Others -->
+            <section class="skill-category" aria-labelledby="others-skills">
+                <h3 class="skill-category-title" id="others-skills">Others</h3>
+                <div class="skill-chips">
+                    <span class="skill-chip">Git</span>
+                    <span class="skill-chip">Linux</span>
+                    <span class="skill-chip">REST APIs</span>
+                    <span class="skill-chip">CI/CD</span>
+                    <span class="skill-chip">Microservices</span>
+                </div>
+            </section>
+        </div>
+    </section>
+    <!-- Education Section -->
+    <section class="section education-section" id="education">
+        <div class="section-header" data-component="education-header" data-edit-id="bf0a8d29-d11d-4ebe-a0b6-68d7b8c44928">
+            <h2 class="section-title">Education</h2>
+            <p class="section-subtitle">Academic background</p>
+        </div>
+        <div class="education-grid">
+            <div class="education-card" data-component="education-card" data-edit-id="0e1924a6-4ef3-4f57-a09a-a6f13a6ba968">
+                <div class="education-icon">
+                    <i class="fas fa-graduation-cap"></i>
+                </div>
+                <div class="education-content">
+                    <h3 class="education-degree">Computer Science &amp; Engineering Undergraduate</h3>
+                    <h4 class="education-school">Jaypee Institute Of Information Technology</h4>
+                    <div class="education-year">July 2019 - June 2023</div>
+                </div>
+            </div>
+            <div class="education-card" data-component="education-card" data-edit-id="66a4ba58-3e75-4672-a82c-cd168a672fd1">
+                <div class="education-icon">
+                    <i class="fas fa-graduation-cap"></i>
+                </div>
+                <div class="education-content">
+                    <h3 class="education-degree">High school</h3>
+                    <h4 class="education-school">Bharatiya Vidya Bhavan's Vidyashram</h4>
+                    <div class="education-year">2016 - 2018</div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- Contact Section -->
+    <section class="section contact-section" id="contact">
+        <div class="section-header" data-component="contact-header" data-edit-id="e01fafbf-f2f2-41fe-9b6a-134d244d792d">
+            <h2 class="section-title">Get In Touch</h2>
+            <p class="section-subtitle">Let's work together</p>
+        </div>
+        <div class="contact-content">
+            <div class="contact-info">
+                <div class="contact-item" data-component="contact-item" data-edit-id="7eb69053-184a-4a27-97d5-54df9dac139c">
+                    <div class="contact-icon">
+                        <i class="fas fa-envelope"></i>
+                    </div>
+                    <div class="contact-details">
+                        <h4>email</h4>
+                        <p>raghavbansal054@gmail.com</p>
+                    </div>
+                </div>
+                <div class="contact-item" data-component="contact-item" data-edit-id="3e7444b2-1c31-41d6-b6de-41b64d65893a">
+                    <div class="contact-icon">
+                        <i class="fas fa-phone"></i>
+                    </div>
+                    <div class="contact-details">
+                        <h4>phone</h4>
+                        <p>7217840090</p>
+                    </div>
+                </div>
+            </div>
+            <div class="contact-form" data-component="contact-form" data-edit-id="7a823ecf-d91e-4f89-a5b3-8deb128a29ab">
+                <form class="form" aria-label="Contact form">
+                    <div class="form-group">
+                        <label for="name" class="visually-hidden">Your Name</label>
+                        <input id="name" class="form-input" placeholder="Your Name" type="text" required autocomplete="name"/>
+                    </div>
+                    <div class="form-group">
+                        <label for="email" class="visually-hidden">Your Email</label>
+                        <input id="email" class="form-input" placeholder="Your Email" type="email" required autocomplete="email"/>
+                    </div>
+                    <div class="form-group">
+                        <label for="message" class="visually-hidden">Your Message</label>
+                        <textarea id="message" class="form-textarea" placeholder="Your Message" required></textarea>
+                    </div>
+                    <button class="btn btn-primary" type="submit">Send Message</button>
+                </form>
+            </div>
+        </div>
+    </section>
+</div>
+<script src="script.js"></script>
 </body>
 </html>

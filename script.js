@@ -1,4 +1,3 @@
-
 // BULLETPROOF COMPONENT SELECTION SYSTEM - FINAL FIX
 console.log('Loading BULLETPROOF editing system with persistent component references...');
 
@@ -17,12 +16,10 @@ window.EditingSystem = {
 
 // Initialize everything when DOM is ready
 document.addEventListener('DOMContentLoaded', function() {
-    console.log(' DOM loaded - initializing BULLETPROOF systems...');
-    
     initializeNavigation();
     initializeAnimations();
-    initializeEditingSystem();
-    
+    setupEnhancedGlobalEventHandlers();
+
     console.log('All systems initialized successfully');
 });
 
@@ -64,6 +61,17 @@ function initializeNavigation() {
         });
     });
     
+    // Mobile nav toggle
+    const navToggle = document.querySelector('.nav-toggle');
+    const navLinksContainer = document.querySelector('.nav-links');
+    if (navToggle && navLinksContainer) {
+        navToggle.addEventListener('click', function() {
+            const expanded = navLinksContainer.style.display === 'flex';
+            navLinksContainer.style.display = expanded ? 'none' : 'flex';
+            navToggle.setAttribute('aria-expanded', !expanded);
+        });
+    }
+
     console.log('Navigation initialized');
 }
 
@@ -246,6 +254,13 @@ document.addEventListener('submit', function(e) {
         e.target.reset();
     }
 });
+
+// Accessibility: Add visually hidden class for labels
+(function addVisuallyHiddenStyle() {
+    const style = document.createElement('style');
+    style.innerHTML = `.visually-hidden { position: absolute !important; height: 1px; width: 1px; overflow: hidden; clip: rect(1px, 1px, 1px, 1px); white-space: nowrap; }`;
+    document.head.appendChild(style);
+})();
 
 console.log(' BULLETPROOF EDITING SYSTEM WITH PERSISTENCE LOADED SUCCESSFULLY!');
 console.log('Debug commands: debugEditingSystemFull(), testComponentSelectionPersistence()');
